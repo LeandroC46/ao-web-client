@@ -111,7 +111,7 @@ function Orb({ kind }) {
 	const max = useHudStore((s) => (kind === 'hp' ? s.maxHp : s.maxMana));
 
 	const value = max > 0 ? Math.max(0, Math.min(1, current / max)) : 0;
-	const critical = kind === 'hp' && value < 0.25;
+	const critical = kind === 'hp' && max > 0 && value < 0.25;
 
 	const orbBox = layout.orbs[kind];
 	const textBox = layout.orbText[kind];
