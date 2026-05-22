@@ -1,14 +1,28 @@
-import React, { useEffect, useLayoutEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { css, ThemeProvider } from '@emotion/react';
 import theme from './theme';
 import layout from './layout';
 import { useHudStore } from './hudStore';
-import Orb from './Orb';
-import LevelDiamond from './LevelDiamond';
-import XpTrack from './XpTrack';
-import MiniOrb from './MiniOrb';
-import SkillSlot from './SkillSlot';
+import Orb from './Orb.jsx';
+import LevelDiamond from './LevelDiamond.jsx';
+import XpTrack from './XpTrack.jsx';
+import MiniOrb from './MiniOrb.jsx';
+import SkillSlot from './SkillSlot.jsx';
 import hudBarSrc from './assets/hud_bar.png';
+
+/** Reactivo a una clase del <body>. El cliente togglea 'jugar' al entrar al juego
+ *  (ui/uimanager.js). Sirve para montar el HUD solo in-game (no en login/crear). */
+function useHasBodyClass(className) {
+	const [has, setHas] = useState(() => document.body.classList.contains(className));
+	useEffect(() => {
+		const observer = new MutationObserver(() => {
+			setHas(document.body.classList.contains(className));
+		});
+		observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+		return () => observer.disconnect();
+	}, [className]);
+	return has;
+}
 
 const FONTS_ID = 'hud-fonts';
 const FONTS_HREF =
@@ -46,6 +60,8 @@ function computeScale() {
 }
 
 function HudStage() {
+	const inGame = useHasBodyClass('jugar');
+
 	// Scale dinámico: setear antes del primer paint para evitar flash sin escalar.
 	useLayoutEffect(() => {
 		computeScale();
@@ -80,6 +96,11 @@ function HudStage() {
 			document.head.appendChild(link);
 		}
 	}, []);
+
+	// Gate de render DESPUÉS de los hooks (Rules of Hooks): el HUD solo se muestra in-game.
+	if (!inGame) {
+		return null;
+	}
 
 	return (
 		<ThemeProvider theme={theme}>

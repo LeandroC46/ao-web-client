@@ -5,6 +5,7 @@ const jQueryUI = require('jquery-ui');
 import React, { useEffect, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import Ajustes from './ui/popups/migration/ajustes/Ajustes.jsx';
+import HudStage from './ui/hud/HudStage.jsx';
 const Estadisticas = React.lazy(() => import('./ui/popups/migration/estadisticas/Estadisticas.jsx'));
 const GuiaMapa = React.lazy(() => import('./ui/popups/migration/guiamapa/GuiaMapa.jsx'));
 const ConsolaCompleta = React.lazy(() => import('./ui/popups/migration/consola/ConsolaCompleta.jsx'));
@@ -40,6 +41,7 @@ const GameApp = () => {
 
 	return (
 		<>
+			<HudStage />
 			<Suspense fallback={null}>
 				{/* <Ajustes /> */}
 				{popups[PopupNames.ESTADISTICAS] && <Estadisticas />}
