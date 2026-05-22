@@ -7,8 +7,8 @@
 const HUD_LAYOUT = {
 	asset: { width: 1774, height: 481 },
 	orbs: {
-		hp: { x: 170, y: 205, w: 215, h: 215 },
-		mana: { x: 1389, y: 205, w: 215, h: 215 }
+		hp: { x: 170, y: 205, w: 218, h: 218 },
+		mana: { x: 1391, y: 206, w: 218, h: 218 }
 	},
 	orbText: {
 		hp: { x: 177, y: 295, w: 200, h: 30 },
