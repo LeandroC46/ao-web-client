@@ -1,6 +1,7 @@
 /**
  * Created by horacio on 4/9/16.
  */
+import { useHudStore } from '../ui/hud/hudStore';
 
 class Atributos {
 	constructor(game) {
@@ -31,6 +32,7 @@ class Atributos {
 			this.hp = min;
 			this.maxHp = max;
 			this.game.gameUI.interfaz.updateBarraVida(min, max);
+			useHudStore.getState().setStats({ hp: min, maxHp: max });
 		}
 	}
 
@@ -43,6 +45,7 @@ class Atributos {
 			this.mana = MinMan;
 			this.maxMana = MaxMan;
 			this.game.gameUI.interfaz.updateBarraMana(MinMan, MaxMan);
+			useHudStore.getState().setStats({ mana: MinMan, maxMana: MaxMan });
 		}
 	}
 
@@ -54,6 +57,7 @@ class Atributos {
 			this.stamina = MinSta;
 			this.maxStamina = MaxSta;
 			this.game.gameUI.interfaz.updateBarraEnergia(MinSta, MaxSta);
+			useHudStore.getState().setStats({ sta: MinSta, maxSta: MaxSta });
 		}
 	}
 
@@ -65,6 +69,7 @@ class Atributos {
 			this.maxAgua = MaxAgu;
 			this.agua = MinAgu;
 			this.game.gameUI.interfaz.updateBarraSed(MinAgu, MaxAgu);
+			useHudStore.getState().setStats({ sed: MinAgu, maxSed: MaxAgu });
 		}
 	}
 
@@ -76,6 +81,7 @@ class Atributos {
 			this.hambre = MinHam;
 			this.maxHambre = MaxHam;
 			this.game.gameUI.interfaz.updateBarraHambre(MinHam, MaxHam);
+			useHudStore.getState().setStats({ hambre: MinHam, maxHambre: MaxHam });
 		}
 	}
 
@@ -87,6 +93,7 @@ class Atributos {
 			this.exp = minExp;
 			this.maxExp = maxExp;
 			this.game.gameUI.interfaz.updateBarraExp(minExp, maxExp);
+			useHudStore.getState().setStats({ exp: minExp, maxExp: maxExp });
 		}
 	}
 
@@ -94,6 +101,7 @@ class Atributos {
 		if (nivel !== this.nivel) {
 			this.nivel = nivel;
 			this.game.gameUI.interfaz.updateNivel(nivel);
+			useHudStore.getState().setNivel(nivel);
 		}
 	}
 
@@ -101,6 +109,7 @@ class Atributos {
 		if (this.oro !== oro) {
 			this.oro = oro;
 			this.game.gameUI.interfaz.updateOro(oro);
+			useHudStore.getState().setOro(oro);
 		}
 	}
 }

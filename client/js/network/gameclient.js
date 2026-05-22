@@ -6,6 +6,7 @@ import Protocolo from './protocol';
 import ByteQueue from './bytequeue';
 import Websock from '../lib/websock';
 import { usePlayerStatsStore } from '../stores';
+import { useHudStore } from '../ui/hud/hudStore';
 
 class GameClient {
 	constructor(game, uiManager, gameUI) {
@@ -652,14 +653,17 @@ class GameClient {
 	handleUpdateStrenghtAndDexterity(Fuerza, Agilidad) {
 		this.gameUI.interfaz.updateAgilidad(Agilidad);
 		this.gameUI.interfaz.updateFuerza(Fuerza);
+		useHudStore.getState().setAtributos({ fuerza: Fuerza, agilidad: Agilidad });
 	}
 
 	handleUpdateStrenght(Fuerza) {
 		this.gameUI.interfaz.updateFuerza(Fuerza);
+		useHudStore.getState().setStats({ fuerza: Fuerza });
 	}
 
 	handleUpdateDexterity(Agilidad) {
 		this.gameUI.interfaz.updateAgilidad(Agilidad);
+		useHudStore.getState().setStats({ agilidad: Agilidad });
 	}
 
 	handleAddSlots(Mochila) {
