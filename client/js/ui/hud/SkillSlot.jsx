@@ -84,10 +84,10 @@ function SkillSlot({ index }) {
 			css={slotCss}
 			className={isSelected ? 'is-selected' : undefined}
 			style={{ left: slot.x, top: slot.y, width: slot.w, height: slot.h }}
-			title={`${slot.name} [${slot.key}]`}
+			title={`Slot ${slot.key}`}
 			onClick={handleClick}
 		>
-			<span className="skill-icon">{slot.icon}</span>
+			<span className="skill-icon" />
 			<span className="skill-key">{slot.key}</span>
 		</button>
 	);
